@@ -1,0 +1,7 @@
+# torch and torchvision are provided by the CUDA base image
+# (pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime) and must NOT be reinstalled
+# from PyPI, which would replace the CUDA build with a CPU one.
+opencv-python==4.13.0.92
+PyYAML==6.0.2
+numpy==2.3.2
+Pillow==11.0.0
