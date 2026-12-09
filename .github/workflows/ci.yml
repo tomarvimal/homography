@@ -1,0 +1,36 @@
+name : build-and-push
+
+on:
+  push:
+    branches:
+      - main
+
+  permissions:
+    id-token: write
+    contents: read
+    
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout-repository
+          uses: actions/checkout@v4
+
+        - name: Assume AWS role via OIDC
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+            role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+            aws-region: ${{ vars.AWS_REGION }}
+
+        - name: Login to ECR
+          id: ecr
+          uses: aws-actions/amazon-ecr-login@v2
+        
+        - name: Build and push Docker image
+          env:
+            REGISTRY: ${{ steps.ecr.outputs.registry }}
+            REPO: ${{ vars.ECR_REPOSITORY }}
+            TAG: ${{ github.sha }}
+          run: |
+            docker build -t $REGISTRY/$REPO:$TAG .
+            docker push $REGISTRY/$REPO:$TAG
