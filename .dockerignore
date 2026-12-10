@@ -1,0 +1,26 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+.eggs
+dist
+build
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# CI/CD
+.github
+
+# Local development
+*.mp4
+*.avi
+*.mov
+output/
+tasks/
