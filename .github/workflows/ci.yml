@@ -34,6 +34,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t app:smoke .
+
+      - name: Smoke test container
+        run: |
+          docker run -d --name smoke -p 8000:8000 app:smoke
+          ok=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/health; then ok=1; break; fi
+            sleep 2
+          done
+          docker logs smoke
+          docker rm -f smoke
+          test "$ok" = "1"
 
       - name: Assume AWS role via OIDC
         uses: aws-actions/configure-aws-credentials@v4
@@ -51,5 +65,5 @@ jobs:
           REPO: ${{ vars.ECR_REPOSITORY }}
           TAG: ${{ github.sha }}
         run: |
-          docker build -t $REGISTRY/$REPO:$TAG .
+          docker tag app:smoke $REGISTRY/$REPO:$TAG .
           docker push $REGISTRY/$REPO:$TAG
