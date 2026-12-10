@@ -5,3 +5,4 @@ opencv-python==4.13.0.92
 PyYAML==6.0.2
 numpy==2.3.2
 Pillow==11.0.0
+pytest==8.3.5
